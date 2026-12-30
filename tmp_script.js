@@ -92,6 +92,11 @@
         var head = item.querySelector(headSel);
         var body = item.querySelector(bodySel);
         if(item.classList.contains('open')){ body.style.maxHeight = body.scrollHeight + 'px'; }
+        body.querySelectorAll('img').forEach(function(img){
+          img.addEventListener('load', function(){
+            if(item.classList.contains('open')){ body.style.maxHeight = body.scrollHeight + 'px'; }
+          });
+        });
         head.addEventListener('click', function(){
           var isOpen = item.classList.contains('open');
           if(!allowMultiple){
